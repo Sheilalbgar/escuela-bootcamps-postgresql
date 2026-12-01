@@ -1,0 +1,18 @@
+# Base de datos PostgreSQL local con Docker (alternativa a Supabase).
+#   docker compose up -d      -> arranca
+#   docker compose down       -> para (los datos se conservan en el volumen)
+services:
+  db:
+    image: postgres:16
+    container_name: bootcamp-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-123456}
+      POSTGRES_DB: bootcamp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
