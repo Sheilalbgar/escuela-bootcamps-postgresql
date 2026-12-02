@@ -188,6 +188,16 @@ Y una promoción nueva llega como un CSV más en `data/`: basta con volver a eje
 
 PostgreSQL · Supabase · Python (pandas, SQLAlchemy) · pgAdmin 4 · draw.io · Docker
 
+## In short (English)
+
+**Escuela de bootcamps** is a group project: a relational **PostgreSQL** database (hosted on Supabase, or locally with Docker) built from the unnormalised CSV files of a Data Science and Full Stack bootcamp school (52 students, 260 project results, 10 teachers).
+
+- **Data model:** 9 tables in third normal form, with named constraints (primary and foreign keys, `UNIQUE`, `CHECK`) and indexes on the most used joins.
+- **Automated, idempotent load:** Python (pandas, SQLAlchemy) reshapes the CSV files into staging tables, and SQL `INSERT ... SELECT` fills the model inside one transaction. No data is typed by hand, and the load can be repeated without duplicates.
+- **14 business queries** (joins, CTEs, views, window functions) answer the academic team's questions: Data Science has **76.0%** passed projects versus **65.9%** in Full Stack, EDA and WebDev are the bottleneck projects, 22 students have 2 or more failed projects, and one class has no teacher assigned.
+
+To build it: set `DATABASE_URL` in `.env` and run `python scripts/cargar_datos.py --crear`.
+
 ## Equipo
 
 Proyecto realizado en grupo durante el bootcamp de Data Science:
